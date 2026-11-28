@@ -257,6 +257,11 @@
         text-underline-offset: 3px;
       }
 
+      .survey-note {
+        display: block;
+        font-size: 11px;
+      }
+
       /* Illustration in the 책의 계절 style */
       .art {
         position: relative;
@@ -414,9 +419,9 @@
             <div class="picker" id="picker">
               <p class="panel-title" id="panel-title">어떤 종류의 책이 끌리나요?</p>
               <div class="genres">
-                <button class="genre" type="button" data-genre="fantasy">환상적인 판타지</button>
-                <button class="genre" type="button" data-genre="adventure">두근두근 모험</button>
-                <button class="genre" type="button" data-genre="mystery">궁금증 가득 미스터리</button>
+                <button class="genre" type="button" data-genre="fantasy" data-survey="판타지">환상적인 판타지</button>
+                <button class="genre" type="button" data-genre="adventure" data-survey="모험">두근두근 모험</button>
+                <button class="genre" type="button" data-genre="mystery" data-survey="미스터리">궁금증 가득 미스터리</button>
               </div>
             </div>
 
@@ -427,8 +432,9 @@
               <p class="result-tags" id="result-tags"></p>
               <button class="again" type="button" id="again">다른 종류 고르기</button>
               <p class="survey">
-                더 잘 맞는 책을 추천할 수 있도록
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeq-FJ3GI6Dx_GUukO64VYVcVMMiJfmBEm9ONeW_EjRkpp5zA/viewform" target="_blank" rel="noopener">간단한 독자 설문에 참여해 주세요 ↗</a>
+                책의 계절이 독자를 알아 갈 수 있도록
+                <a id="survey-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeq-FJ3GI6Dx_GUukO64VYVcVMMiJfmBEm9ONeW_EjRkpp5zA/viewform" target="_blank" rel="noopener">짧은 설문에 참여해 주세요 ↗</a>
+                <span class="survey-note">고른 장르는 미리 체크해 두었어요.</span>
               </p>
             </div>
           </section>
@@ -475,6 +481,11 @@
         mystery: "moon",
       };
 
+      // Reader survey on Google Forms; the chosen genre is pre-checked in its
+      // "좋아하는 책의 분야" question (entry.1669023104).
+      const surveyUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeq-FJ3GI6Dx_GUukO64VYVcVMMiJfmBEm9ONeW_EjRkpp5zA/viewform";
+      const surveyGenreEntry = "entry.1669023104";
+
       const picker = document.getElementById("picker");
       const result = document.getElementById("result");
 
@@ -485,6 +496,8 @@
           document.getElementById("result-title").textContent = `『${book.title}』`;
           document.getElementById("result-desc").textContent = book.description;
           document.getElementById("result-tags").textContent = book.tags;
+          document.getElementById("survey-link").href =
+            `${surveyUrl}?usp=pp_url&${surveyGenreEntry}=${encodeURIComponent(button.dataset.survey)}`;
           picker.hidden = true;
           result.hidden = false;
           document.getElementById("again").focus();
