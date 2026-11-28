@@ -12,14 +12,12 @@
     <style>
       :root {
         --paper: #f5f0e6;
-        --paper-deep: #ece3d5;
         --cream: #fffaf0;
         --ink: #35291f;
         --ink-soft: #746757;
         --brown: #68442e;
         --brown-dark: #49301f;
         --rust: #b96b45;
-        --olive: #7b8063;
         --line: #dcd1c1;
         --serif: "Gowun Batang", Georgia, serif;
         --sans: "Noto Sans KR", "Malgun Gothic", sans-serif;
@@ -27,13 +25,16 @@
 
       * { box-sizing: border-box; }
 
+      html, body { height: 100%; }
+
       body {
         margin: 0;
         color: var(--ink);
-        background: var(--paper);
+        background:
+          radial-gradient(ellipse at 85% 10%, rgb(183 139 93 / 12%), transparent 40%),
+          var(--paper);
         font-family: var(--sans);
-        font-size: 15px;
-        line-height: 1.75;
+        line-height: 1.7;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -44,66 +45,46 @@
         outline-offset: 3px;
       }
 
-      /* Header: brand only, no navigation — one page, one action */
-      .site-header {
-        display: flex;
-        height: 72px;
-        align-items: center;
-        padding: 0 max(6vw, calc((100vw - 1160px) / 2));
-        border-bottom: 1px solid rgb(76 54 35 / 8%);
+      /* One screen: header / content / footer */
+      .page {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100svh;
+        grid-template-rows: auto 1fr auto;
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 24px;
       }
 
-      .brand {
-        display: inline-flex;
+      .top {
+        display: flex;
         align-items: center;
         gap: 10px;
+        padding: 22px 0;
         font-family: var(--serif);
-        font-size: 20px;
+        font-size: 19px;
         font-weight: 700;
         letter-spacing: -1px;
       }
 
       .brand-mark {
         display: grid;
-        width: 30px;
-        height: 30px;
+        width: 28px;
+        height: 28px;
         place-items: center;
         border-radius: 50%;
         color: var(--cream);
         background: var(--rust);
-        font-size: 14px;
+        font-size: 13px;
       }
 
-      /* CTA button */
-      .cta {
-        display: inline-flex;
-        min-height: 56px;
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
         align-items: center;
-        justify-content: center;
-        gap: 22px;
-        padding: 0 28px;
-        border-radius: 2px;
-        font-size: 16px;
-        font-weight: 600;
-        transition: transform 180ms ease, background 180ms ease;
+        gap: 56px;
+        padding: 8px 0 24px;
       }
-
-      .cta:hover { transform: translateY(-2px); }
-
-      .cta-dark {
-        color: var(--cream);
-        background: var(--brown-dark);
-        box-shadow: 0 10px 22px rgb(73 48 31 / 18%);
-      }
-
-      .cta-dark:hover { background: var(--brown); }
-
-      .cta-cream {
-        color: var(--brown-dark);
-        background: #e8d9c2;
-      }
-
-      .cta-cream:hover { background: #ddc7a8; }
 
       .eyebrow {
         display: flex;
@@ -111,7 +92,7 @@
         gap: 9px;
         margin: 0;
         color: var(--rust);
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 600;
         letter-spacing: 2px;
       }
@@ -124,61 +105,103 @@
         content: "";
       }
 
-      /* Hero: the problem + the button */
-      .hero {
-        display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        align-items: center;
-        gap: 48px;
-        max-width: 1160px;
-        margin: 0 auto;
-        padding: 72px 24px 96px;
-      }
-
-      .hero h1 {
-        margin: 18px 0 0;
+      h1 {
+        margin: 14px 0 0;
         font-family: var(--serif);
-        font-size: clamp(40px, 5.2vw, 66px);
+        font-size: clamp(38px, 5vw, 62px);
         font-weight: 400;
         letter-spacing: -2px;
-        line-height: 1.4;
+        line-height: 1.35;
       }
 
-      .hero h1 em {
+      h1 em {
         color: var(--rust);
         font-style: normal;
       }
 
-      .hero-lead {
-        margin: 22px 0 0;
+      .lead {
+        margin: 18px 0 0;
         color: var(--ink-soft);
         font-size: 16px;
-        line-height: 1.95;
       }
 
-      .hero-lead strong { color: var(--brown-dark); }
+      .lead strong { color: var(--brown-dark); }
 
-      .hero .cta { margin-top: 34px; }
+      .reasons {
+        display: grid;
+        gap: 10px;
+        margin: 26px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .reasons li {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        align-items: start;
+        gap: 12px;
+        padding: 12px 16px;
+        border: 1px solid var(--line);
+        background: rgb(255 250 240 / 60%);
+      }
+
+      .reasons .num {
+        color: var(--rust);
+        font-family: var(--serif);
+        font-size: 20px;
+        line-height: 1.4;
+      }
+
+      .reasons strong {
+        display: block;
+        font-family: var(--serif);
+        font-size: 16px;
+      }
+
+      .reasons span:not(.num) {
+        color: var(--ink-soft);
+        font-size: 13px;
+      }
+
+      .cta {
+        display: inline-flex;
+        min-height: 58px;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        margin-top: 28px;
+        padding: 0 32px;
+        border-radius: 2px;
+        color: var(--cream);
+        background: var(--brown-dark);
+        box-shadow: 0 10px 22px rgb(73 48 31 / 18%);
+        font-size: 17px;
+        font-weight: 600;
+        transition: transform 180ms ease, background 180ms ease;
+      }
+
+      .cta:hover {
+        background: var(--brown);
+        transform: translateY(-2px);
+      }
 
       .cta-note {
-        margin: 12px 0 0;
+        margin: 10px 0 0;
         color: #94836d;
         font-size: 12px;
       }
 
-      /* Illustration, same language as 책의 계절 home */
-      .hero-art {
+      /* Illustration in the 책의 계절 style */
+      .art {
         position: relative;
-        width: min(100%, 440px);
-        height: 420px;
-        justify-self: end;
+        height: min(460px, 62vh);
         overflow: hidden;
         background:
           radial-gradient(ellipse at 55% 81%, rgb(159 112 66 / 13%), transparent 37%),
           linear-gradient(145deg, #e6d9c4, #e9dfce 55%, #d9c5a9);
       }
 
-      .hero-art::after {
+      .art::after {
         position: absolute;
         right: 40px;
         bottom: 34px;
@@ -188,31 +211,31 @@
         content: "";
       }
 
-      .sun-disc {
+      .sun {
         position: absolute;
-        top: 34px;
-        right: 58px;
-        width: 176px;
-        height: 176px;
+        top: 8%;
+        right: 12%;
+        width: 40%;
+        aspect-ratio: 1;
         border-radius: 50%;
         background: rgb(255 244 216 / 64%);
       }
 
       .question {
         position: absolute;
-        top: 58px;
-        left: 46px;
+        top: 10%;
+        left: 10%;
         color: var(--rust);
         font-family: var(--serif);
-        font-size: 92px;
+        font-size: clamp(64px, 8vw, 96px);
         line-height: 1;
         transform: rotate(-12deg);
       }
 
-      .book-stack {
+      .stack {
         position: absolute;
-        right: 60px;
-        bottom: 92px;
+        right: 12%;
+        bottom: 20%;
         width: 240px;
         height: 150px;
         transform: rotate(-10deg);
@@ -232,185 +255,66 @@
         box-shadow: 0 10px 15px rgb(63 42 24 / 12%);
       }
 
-      .book-back { bottom: 0; background: #8a5940; }
-      .book-middle { bottom: 41px; left: 15px; background: #a67a4f; }
-      .book-top { bottom: 82px; left: 3px; background: #68715d; }
+      .b1 { bottom: 0; background: #8a5940; }
+      .b2 { bottom: 41px; left: 15px; background: #a67a4f; }
+      .b3 { bottom: 82px; left: 3px; background: #68715d; }
 
       .art-caption {
         position: absolute;
         right: 26px;
-        bottom: 12px;
+        bottom: 10px;
         color: #766653;
         font-size: 11px;
         letter-spacing: 1px;
       }
 
-      /* Solution + reasons */
-      .why {
+      .foot {
+        padding: 16px 0 20px;
         border-top: 1px solid var(--line);
-        background: var(--paper-deep);
-      }
-
-      .why-inner {
-        max-width: 1160px;
-        margin: 0 auto;
-        padding: 88px 24px 96px;
-      }
-
-      .why h2 {
-        margin: 16px 0 0;
-        font-family: var(--serif);
-        font-size: clamp(30px, 3.6vw, 42px);
-        font-weight: 400;
-        letter-spacing: -1.5px;
-        line-height: 1.5;
-      }
-
-      .why h2 em {
-        color: var(--rust);
-        font-style: normal;
-      }
-
-      .reasons {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
-        margin-top: 40px;
-      }
-
-      .reason {
-        padding: 30px 28px 32px;
-        border: 1px solid #d7c9b6;
-        background: #f8f3e9;
-      }
-
-      .reason-number {
-        color: #aa8b68;
-        font-size: 11px;
-        letter-spacing: 1.3px;
-      }
-
-      .reason h3 {
-        margin: 10px 0 0;
-        font-family: var(--serif);
-        font-size: 23px;
-        font-weight: 700;
-      }
-
-      .reason p {
-        margin: 10px 0 0;
-        color: var(--ink-soft);
-        font-size: 14px;
-        line-height: 1.9;
-      }
-
-      /* Closing CTA */
-      .closing {
-        position: relative;
-        overflow: hidden;
-        color: var(--cream);
-        background: var(--brown-dark);
-        text-align: center;
-      }
-
-      .closing::before {
-        position: absolute;
-        top: -200px;
-        right: -90px;
-        width: 400px;
-        height: 400px;
-        border: 1px solid rgb(239 224 201 / 9%);
-        border-radius: 50%;
-        content: "";
-      }
-
-      .closing-inner {
-        position: relative;
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 88px 24px 92px;
-      }
-
-      .closing h2 {
-        margin: 0;
-        font-family: var(--serif);
-        font-size: clamp(30px, 4vw, 44px);
-        font-weight: 400;
-        letter-spacing: -1.5px;
-        line-height: 1.5;
-      }
-
-      .closing p {
-        margin: 14px 0 0;
-        color: #d5c5b0;
-        font-size: 15px;
-      }
-
-      .closing .cta { margin-top: 32px; }
-
-      .site-footer {
-        padding: 24px;
         color: #9a8b77;
         font-size: 12px;
         text-align: center;
       }
 
+      /* Shorter laptop screens: tighten vertical rhythm so it stays one screen */
+      @media (min-width: 761px) and (max-height: 800px) {
+        .top { padding: 16px 0; }
+        h1 { font-size: clamp(36px, 4.4vw, 54px); }
+        .lead { margin-top: 12px; }
+        .reasons { margin-top: 18px; gap: 8px; }
+        .reasons li { padding: 10px 14px; }
+        .cta { margin-top: 20px; min-height: 54px; }
+        .foot { padding: 12px 0 14px; }
+      }
+
+      /* Phone: still one screen — the illustration is hidden */
       @media (max-width: 760px) {
-        .site-header {
-          height: 64px;
-          padding: 0 16px;
-        }
+        .page { padding: 0 16px; }
+
+        .top { padding: 16px 0; font-size: 17px; }
 
         .hero {
           grid-template-columns: 1fr;
-          gap: 36px;
-          padding: 48px 16px 64px;
+          gap: 0;
+          align-content: center;
+          padding: 0 0 16px;
         }
 
-        .hero h1 { font-size: clamp(36px, 10vw, 48px); }
+        .art { display: none; }
 
-        .hero-lead { font-size: 15px; }
+        h1 { font-size: clamp(32px, 9.5vw, 42px); }
 
-        .hero .cta,
-        .closing .cta { width: 100%; }
+        .lead { margin-top: 12px; font-size: 14px; }
 
-        .hero-art {
-          width: 100%;
-          height: 300px;
-          justify-self: stretch;
-        }
+        .reasons { margin-top: 18px; gap: 8px; }
 
-        .sun-disc {
-          top: 20px;
-          right: 36px;
-          width: 130px;
-          height: 130px;
-        }
+        .reasons li { padding: 10px 12px; grid-template-columns: 28px 1fr; gap: 8px; }
 
-        .question {
-          top: 36px;
-          left: 28px;
-          font-size: 68px;
-        }
+        .reasons strong { font-size: 15px; }
 
-        .book-stack {
-          right: 40px;
-          bottom: 60px;
-          transform: scale(0.78) rotate(-10deg);
-          transform-origin: right bottom;
-        }
+        .cta { width: 100%; margin-top: 20px; }
 
-        .why-inner { padding: 64px 16px 68px; }
-
-        .reasons {
-          grid-template-columns: 1fr;
-          gap: 12px;
-          margin-top: 28px;
-        }
-
-        .reason { padding: 24px 20px; }
-
-        .closing-inner { padding: 64px 16px 68px; }
+        .foot { padding: 12px 0 14px; font-size: 11px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -420,67 +324,45 @@
     </style>
   </head>
   <body>
-    <header class="site-header">
-      <span class="brand"><span class="brand-mark" aria-hidden="true">✳</span>책의 계절</span>
-    </header>
+    <div class="page">
+      <header class="top"><span class="brand-mark" aria-hidden="true">✳</span>책의 계절</header>
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
+      <main class="hero">
         <div>
           <p class="eyebrow">도서 리뷰 · 추천 사이트</p>
-          <h1 id="hero-title">어떤 책을 읽을지<br /><em>고민</em>되나요?</h1>
-          <p class="hero-lead">
-            읽고 싶은 마음은 있는데 무엇부터 펼칠지 모르겠다면,<br />
-            <strong>책의 계절</strong>이 당신에게 맞는 한 권을 골라 드릴게요.
-          </p>
-          <a class="cta cta-dark" href="https://docs.google.com/forms/d/e/1FAIpQLScyMFrSZEnkeb1gvV3cqZWW97xzyFWOIaIM2a3LAvExhIIs2Q/viewform?usp=header" target="_blank" rel="noopener">
+          <h1>어떤 책을 읽을지<br /><em>고민</em>되나요?</h1>
+          <p class="lead"><strong>책의 계절</strong>이 당신에게 맞는 한 권을 골라 드릴게요.</p>
+
+          <ul class="reasons">
+            <li>
+              <span class="num" aria-hidden="true">01</span>
+              <div><strong>방문자들의 솔직한 리뷰</strong><span>먼저 읽은 사람들의 감상과 별점으로 미리 가늠해요.</span></div>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">02</span>
+              <div><strong>내 취향에 맞춘 도서 추천</strong><span>좋아하는 장르와 지금의 기분으로 딱 맞는 책을 골라요.</span></div>
+            </li>
+          </ul>
+
+          <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLScyMFrSZEnkeb1gvV3cqZWW97xzyFWOIaIM2a3LAvExhIIs2Q/viewform?usp=header" target="_blank" rel="noopener">
             책 추천 받기 <span aria-hidden="true">→</span>
           </a>
-          <p class="cta-note">간단한 설문에 답하면 취향에 맞는 책을 추천해 드려요.</p>
+          <p class="cta-note">장르와 기분, 두 가지만 고르면 바로 추천해 드려요.</p>
         </div>
 
-        <div class="hero-art" role="img" aria-label="쌓여 있는 책 위로 떠오른 물음표">
-          <div class="sun-disc"></div>
+        <div class="art" role="img" aria-label="쌓여 있는 책 위로 떠오른 물음표">
+          <div class="sun"></div>
           <div class="question" aria-hidden="true">?</div>
-          <div class="book-stack" aria-hidden="true">
-            <div class="book book-back">가을의 문장</div>
-            <div class="book book-middle">천천히 읽기</div>
-            <div class="book book-top">마음의 온도</div>
+          <div class="stack" aria-hidden="true">
+            <div class="book b1">가을의 문장</div>
+            <div class="book b2">천천히 읽기</div>
+            <div class="book b3">마음의 온도</div>
           </div>
           <div class="art-caption">다음에 읽을 한 권은?</div>
         </div>
-      </section>
+      </main>
 
-      <section class="why" aria-labelledby="why-title">
-        <div class="why-inner">
-          <p class="eyebrow">WHY 책의 계절</p>
-          <h2 id="why-title">책 고르는 고민,<br /><em>리뷰</em>와 <em>추천</em>으로 덜어 드려요.</h2>
-          <div class="reasons">
-            <article class="reason">
-              <span class="reason-number">01</span>
-              <h3>방문자들의 솔직한 리뷰</h3>
-              <p>먼저 읽어 본 사람들의 감상과 별점을 보고, 나에게 맞을 책인지 미리 가늠해 볼 수 있어요.</p>
-            </article>
-            <article class="reason">
-              <span class="reason-number">02</span>
-              <h3>내 취향에 맞춘 도서 추천</h3>
-              <p>좋아하는 장르와 지금의 기분을 알려 주면, 수많은 책 가운데 나에게 꼭 맞는 한 권을 추천해 드려요.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="closing" aria-labelledby="closing-title">
-        <div class="closing-inner">
-          <h2 id="closing-title">다음에 읽을 책,<br />지금 추천받아 보세요.</h2>
-          <p>고민은 짧게, 독서는 길게.</p>
-          <a class="cta cta-cream" href="https://docs.google.com/forms/d/e/1FAIpQLScyMFrSZEnkeb1gvV3cqZWW97xzyFWOIaIM2a3LAvExhIIs2Q/viewform?usp=header" target="_blank" rel="noopener">
-            책 추천 받기 <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">© 2025 책의 계절. 당신의 다음 책장을 응원해요.</footer>
+      <footer class="foot">© 2025 책의 계절. 당신의 다음 책장을 응원해요.</footer>
+    </div>
   </body>
 </html>
