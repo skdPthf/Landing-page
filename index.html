@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="어떤 책을 읽을지 고민되나요? 방문자들의 리뷰와 내 취향에 맞춘 도서 추천, 책의 계절." />
+    <meta name="description" content="어떤 책을 읽을지 고민되나요? 좋아하는 책의 종류를 고르면 책의 계절이 한 권을 추천해 드려요." />
     <meta name="theme-color" content="#f5f0e6" />
     <title>책 추천받기 — 책의 계절</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,7 +25,8 @@
 
       * { box-sizing: border-box; }
 
-      html, body { height: 100%; }
+      /* Exactly one screen: the page never scrolls */
+      html, body { height: 100%; overflow: hidden; }
 
       body {
         margin: 0;
@@ -40,17 +41,19 @@
 
       a { color: inherit; text-decoration: none; }
 
-      a:focus-visible {
+      button { font: inherit; }
+
+      a:focus-visible,
+      button:focus-visible {
         outline: 3px solid #c78a5f;
         outline-offset: 3px;
       }
 
-      /* One screen: header / content / footer */
       .page {
         display: grid;
-        min-height: 100vh;
-        min-height: 100svh;
-        grid-template-rows: auto 1fr auto;
+        height: 100vh;
+        height: 100dvh;
+        grid-template-rows: auto minmax(0, 1fr) auto;
         max-width: 1160px;
         margin: 0 auto;
         padding: 0 24px;
@@ -60,7 +63,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 22px 0;
+        padding: 20px 0;
         font-family: var(--serif);
         font-size: 19px;
         font-weight: 700;
@@ -83,7 +86,7 @@
         grid-template-columns: 1.1fr 0.9fr;
         align-items: center;
         gap: 56px;
-        padding: 8px 0 24px;
+        padding: 4px 0 20px;
       }
 
       .eyebrow {
@@ -106,9 +109,9 @@
       }
 
       h1 {
-        margin: 14px 0 0;
+        margin: 12px 0 0;
         font-family: var(--serif);
-        font-size: clamp(38px, 5vw, 62px);
+        font-size: clamp(36px, 4.6vw, 58px);
         font-weight: 400;
         letter-spacing: -2px;
         line-height: 1.35;
@@ -120,75 +123,135 @@
       }
 
       .lead {
-        margin: 18px 0 0;
+        margin: 12px 0 0;
         color: var(--ink-soft);
-        font-size: 16px;
+        font-size: 15px;
       }
 
       .lead strong { color: var(--brown-dark); }
 
+      /* Two reasons as small tags */
       .reasons {
-        display: grid;
-        gap: 10px;
-        margin: 26px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0 0;
         padding: 0;
         list-style: none;
       }
 
       .reasons li {
-        display: grid;
-        grid-template-columns: 34px 1fr;
-        align-items: start;
-        gap: 12px;
-        padding: 12px 16px;
+        padding: 4px 12px;
         border: 1px solid var(--line);
+        border-radius: 30px;
+        color: #6e604f;
         background: rgb(255 250 240 / 60%);
+        font-size: 12px;
       }
 
-      .reasons .num {
+      .reasons b {
+        margin-right: 6px;
         color: var(--rust);
         font-family: var(--serif);
-        font-size: 20px;
-        line-height: 1.4;
+        font-weight: 400;
       }
 
-      .reasons strong {
-        display: block;
+      /* Picker + result share one panel so the page height never changes */
+      .panel {
+        margin-top: 22px;
+        padding: 22px 24px;
+        border: 1px solid #d7c9b6;
+        background: #f8f3e9;
+      }
+
+      .panel-title {
+        margin: 0 0 14px;
         font-family: var(--serif);
-        font-size: 16px;
+        font-size: 18px;
+        font-weight: 700;
       }
 
-      .reasons span:not(.num) {
-        color: var(--ink-soft);
-        font-size: 13px;
+      .genres {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
       }
 
-      .cta {
-        display: inline-flex;
-        min-height: 58px;
-        align-items: center;
-        justify-content: center;
-        gap: 22px;
-        margin-top: 28px;
-        padding: 0 32px;
+      .genre {
+        min-height: 48px;
+        padding: 6px 10px;
+        border: 1px solid #d3c3ad;
         border-radius: 2px;
+        color: var(--brown-dark);
+        background: var(--cream);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+      }
+
+      .genre:hover {
+        border-color: var(--brown);
         color: var(--cream);
         background: var(--brown-dark);
-        box-shadow: 0 10px 22px rgb(73 48 31 / 18%);
-        font-size: 17px;
+      }
+
+      .result[hidden],
+      .picker[hidden] { display: none; }
+
+      .result-label {
+        color: #a27a54;
+        font-size: 11px;
         font-weight: 600;
-        transition: transform 180ms ease, background 180ms ease;
+        letter-spacing: 1.5px;
       }
 
-      .cta:hover {
-        background: var(--brown);
-        transform: translateY(-2px);
+      .result h2 {
+        margin: 4px 0 0;
+        font-family: var(--serif);
+        font-size: clamp(26px, 3vw, 34px);
+        font-weight: 700;
+        letter-spacing: -1px;
+        line-height: 1.35;
       }
 
-      .cta-note {
-        margin: 10px 0 0;
+      .result-desc {
+        margin: 6px 0 0;
+        color: var(--ink-soft);
+        font-size: 14px;
+      }
+
+      .result-tags {
+        margin: 6px 0 0;
+        color: #9b8062;
+        font-size: 12px;
+      }
+
+      .again {
+        margin-top: 14px;
+        padding: 0;
+        border: 0;
+        color: var(--brown);
+        background: none;
+        cursor: pointer;
+        font-size: 13px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .survey {
+        display: block;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dashed #d3c3ad;
         color: #94836d;
         font-size: 12px;
+      }
+
+      .survey a {
+        color: var(--rust);
+        text-decoration: underline;
+        text-underline-offset: 3px;
       }
 
       /* Illustration in the 책의 계절 style */
@@ -269,57 +332,64 @@
       }
 
       .foot {
-        padding: 16px 0 20px;
+        padding: 14px 0 18px;
         border-top: 1px solid var(--line);
         color: #9a8b77;
         font-size: 12px;
         text-align: center;
       }
 
-      /* Shorter laptop screens: tighten vertical rhythm so it stays one screen */
-      @media (min-width: 761px) and (max-height: 800px) {
-        .top { padding: 16px 0; }
-        h1 { font-size: clamp(36px, 4.4vw, 54px); }
-        .lead { margin-top: 12px; }
-        .reasons { margin-top: 18px; gap: 8px; }
-        .reasons li { padding: 10px 14px; }
-        .cta { margin-top: 20px; min-height: 54px; }
-        .foot { padding: 12px 0 14px; }
-      }
-
       /* Phone: still one screen — the illustration is hidden */
       @media (max-width: 760px) {
         .page { padding: 0 16px; }
-
-        .top { padding: 16px 0; font-size: 17px; }
-
+        .top { padding: 14px 0; font-size: 17px; }
         .hero {
           grid-template-columns: 1fr;
           gap: 0;
           align-content: center;
-          padding: 0 0 16px;
+          padding: 0 0 12px;
         }
-
         .art { display: none; }
+        h1 { font-size: clamp(30px, 9vw, 40px); }
+        .lead { font-size: 14px; }
+        .panel { margin-top: 18px; padding: 18px 16px; }
+        .genres { grid-template-columns: repeat(2, 1fr); }
+        .genre { min-height: 46px; font-size: 13px; }
+        .foot { padding: 10px 0 12px; font-size: 11px; }
+      }
 
-        h1 { font-size: clamp(32px, 9.5vw, 42px); }
+      /* Short screens: drop secondary text so everything still fits without scrolling */
+      @media (max-height: 700px) {
+        .top { padding: 10px 0; }
+        h1 { margin-top: 6px; font-size: clamp(26px, 6vh, 46px); }
+        .lead { margin-top: 6px; }
+        .reasons { display: none; }
+        .panel { margin-top: 14px; padding: 14px 16px; }
+        .panel-title { margin-bottom: 10px; font-size: 16px; }
+        .genre { min-height: 40px; }
+        .result-tags { display: none; }
+        .again, .survey { margin-top: 10px; }
+        .survey { padding-top: 8px; }
+        .foot { padding: 8px 0 10px; }
+      }
 
-        .lead { margin-top: 12px; font-size: 14px; }
+      @media (max-height: 540px) {
+        .art, .eyebrow, .lead, .foot { display: none; }
+        .hero { grid-template-columns: 1fr; }
+        .genre { min-height: 36px; }
+      }
 
-        .reasons { margin-top: 18px; gap: 8px; }
-
-        .reasons li { padding: 10px 12px; grid-template-columns: 28px 1fr; gap: 8px; }
-
-        .reasons strong { font-size: 15px; }
-
-        .cta { width: 100%; margin-top: 20px; }
-
-        .foot { padding: 12px 0 14px; font-size: 11px; }
+      @media (max-height: 420px) {
+        .top { display: none; }
+        h1 { font-size: 24px; }
+        h1 br { display: none; }
+        .hero { padding: 0; }
+        .genres { grid-template-columns: repeat(3, 1fr); }
+        .result-desc { display: none; }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .cta { transition: none; }
-        .cta:hover { transform: none; }
+        .genre { transition: none; }
       }
     </style>
   </head>
@@ -334,20 +404,34 @@
           <p class="lead"><strong>책의 계절</strong>이 당신에게 맞는 한 권을 골라 드릴게요.</p>
 
           <ul class="reasons">
-            <li>
-              <span class="num" aria-hidden="true">01</span>
-              <div><strong>방문자들의 솔직한 리뷰</strong><span>먼저 읽은 사람들의 감상과 별점으로 미리 가늠해요.</span></div>
-            </li>
-            <li>
-              <span class="num" aria-hidden="true">02</span>
-              <div><strong>내 취향에 맞춘 도서 추천</strong><span>좋아하는 장르와 지금의 기분으로 딱 맞는 책을 골라요.</span></div>
-            </li>
+            <li><b>01</b>방문자들의 솔직한 리뷰</li>
+            <li><b>02</b>내 취향에 맞춘 도서 추천</li>
           </ul>
 
-          <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLScyMFrSZEnkeb1gvV3cqZWW97xzyFWOIaIM2a3LAvExhIIs2Q/viewform?usp=header" target="_blank" rel="noopener">
-            책 추천 받기 <span aria-hidden="true">→</span>
-          </a>
-          <p class="cta-note">장르와 기분, 두 가지만 고르면 바로 추천해 드려요.</p>
+          <section class="panel" aria-labelledby="panel-title">
+            <div class="picker" id="picker">
+              <p class="panel-title" id="panel-title">어떤 종류의 책이 끌리나요?</p>
+              <div class="genres">
+                <button class="genre" type="button" data-genre="fantasy">환상적인 판타지</button>
+                <button class="genre" type="button" data-genre="adventure">두근두근 모험</button>
+                <button class="genre" type="button" data-genre="growth">마음이 자라는 성장</button>
+                <button class="genre" type="button" data-genre="friendship">따뜻한 우정</button>
+                <button class="genre" type="button" data-genre="mystery">궁금증 가득 미스터리</button>
+              </div>
+            </div>
+
+            <div class="result" id="result" aria-live="polite" hidden>
+              <span class="result-label" id="result-label">YOUR NEXT READ</span>
+              <h2 id="result-title"></h2>
+              <p class="result-desc" id="result-desc"></p>
+              <p class="result-tags" id="result-tags"></p>
+              <button class="again" type="button" id="again">다른 종류 고르기</button>
+              <p class="survey">
+                더 잘 맞는 책을 추천할 수 있도록
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeq-FJ3GI6Dx_GUukO64VYVcVMMiJfmBEm9ONeW_EjRkpp5zA/viewform" target="_blank" rel="noopener">간단한 독자 설문에 참여해 주세요 ↗</a>
+              </p>
+            </div>
+          </section>
         </div>
 
         <div class="art" role="img" aria-label="쌓여 있는 책 위로 떠오른 물음표">
@@ -364,5 +448,56 @@
 
       <footer class="foot">© 2025 책의 계절. 당신의 다음 책장을 응원해요.</footer>
     </div>
+
+    <script>
+      // Books from the 책의 계절 site; each genre points to the book that fits it best.
+      const books = {
+        moon: {
+          title: "달의 아이",
+          description: "별이 쏟아지는 밤, 기다림 끝에 만나는 다정한 시간 여행.",
+          tags: "판타지 · 성장 · 미스터리",
+        },
+        lion: {
+          title: "사자왕 형제의 모험",
+          description: "두 형제가 함께 건너는 용기와 우애의 오래된 이야기.",
+          tags: "판타지 · 모험 · 우정",
+        },
+        potter: {
+          title: "해리 포터 시리즈",
+          description: "마법 세계에서 자라나는 우정, 선택, 그리고 용기의 기록.",
+          tags: "판타지 · 모험 · 성장 · 우정",
+        },
+      };
+
+      const picks = {
+        fantasy: "potter",
+        adventure: "lion",
+        growth: "moon",
+        friendship: "lion",
+        mystery: "moon",
+      };
+
+      const picker = document.getElementById("picker");
+      const result = document.getElementById("result");
+
+      document.querySelectorAll(".genre").forEach((button) => {
+        button.addEventListener("click", () => {
+          const book = books[picks[button.dataset.genre]];
+          document.getElementById("result-label").textContent = `${button.textContent} · 추천 도서`;
+          document.getElementById("result-title").textContent = `『${book.title}』`;
+          document.getElementById("result-desc").textContent = book.description;
+          document.getElementById("result-tags").textContent = book.tags;
+          picker.hidden = true;
+          result.hidden = false;
+          document.getElementById("again").focus();
+        });
+      });
+
+      document.getElementById("again").addEventListener("click", () => {
+        result.hidden = true;
+        picker.hidden = false;
+        picker.querySelector(".genre").focus();
+      });
+    </script>
   </body>
 </html>
