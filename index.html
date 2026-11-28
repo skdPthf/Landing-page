@@ -160,8 +160,9 @@
       .panel {
         margin-top: 22px;
         padding: 22px 24px;
-        border: 1px solid #d7c9b6;
-        background: #f8f3e9;
+        border: 1px solid #a8957f;
+        /* Muted, slightly deep light brown */
+        background: #bcaa94;
       }
 
       .panel-title {
@@ -180,13 +181,14 @@
       .genre {
         min-height: 48px;
         padding: 6px 10px;
-        border: 1px solid #d3c3ad;
+        border: 1px solid #a8957f;
         border-radius: 2px;
         color: var(--brown-dark);
         background: var(--cream);
         cursor: pointer;
         font-size: 14px;
         font-weight: 500;
+        word-break: keep-all;
         transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
       }
 
@@ -200,7 +202,7 @@
       .picker[hidden] { display: none; }
 
       .result-label {
-        color: #a27a54;
+        color: #4a3626;
         font-size: 11px;
         font-weight: 600;
         letter-spacing: 1.5px;
@@ -217,13 +219,13 @@
 
       .result-desc {
         margin: 6px 0 0;
-        color: var(--ink-soft);
+        color: #3f3226;
         font-size: 14px;
       }
 
       .result-tags {
         margin: 6px 0 0;
-        color: #9b8062;
+        color: #45382b;
         font-size: 12px;
       }
 
@@ -231,7 +233,7 @@
         margin-top: 14px;
         padding: 0;
         border: 0;
-        color: var(--brown);
+        color: var(--brown-dark);
         background: none;
         cursor: pointer;
         font-size: 13px;
@@ -243,13 +245,14 @@
         display: block;
         margin-top: 14px;
         padding-top: 12px;
-        border-top: 1px dashed #d3c3ad;
-        color: #94836d;
+        border-top: 1px dashed #8f7b65;
+        color: #403428;
         font-size: 12px;
       }
 
       .survey a {
-        color: var(--rust);
+        color: var(--brown-dark);
+        font-weight: 600;
         text-decoration: underline;
         text-underline-offset: 3px;
       }
@@ -353,8 +356,8 @@
         h1 { font-size: clamp(30px, 9vw, 40px); }
         .lead { font-size: 14px; }
         .panel { margin-top: 18px; padding: 18px 16px; }
-        .genres { grid-template-columns: repeat(2, 1fr); }
-        .genre { min-height: 46px; font-size: 13px; }
+        .genres { gap: 6px; }
+        .genre { min-height: 52px; padding: 6px; font-size: 13px; line-height: 1.4; }
         .foot { padding: 10px 0 12px; font-size: 11px; }
       }
 
@@ -384,7 +387,6 @@
         h1 { font-size: 24px; }
         h1 br { display: none; }
         .hero { padding: 0; }
-        .genres { grid-template-columns: repeat(3, 1fr); }
         .result-desc { display: none; }
       }
 
@@ -414,8 +416,6 @@
               <div class="genres">
                 <button class="genre" type="button" data-genre="fantasy">환상적인 판타지</button>
                 <button class="genre" type="button" data-genre="adventure">두근두근 모험</button>
-                <button class="genre" type="button" data-genre="growth">마음이 자라는 성장</button>
-                <button class="genre" type="button" data-genre="friendship">따뜻한 우정</button>
                 <button class="genre" type="button" data-genre="mystery">궁금증 가득 미스터리</button>
               </div>
             </div>
@@ -450,7 +450,7 @@
     </div>
 
     <script>
-      // Books from the 책의 계절 site; each genre points to the book that fits it best.
+      // Books from the 책의 계절 site; one genre per book.
       const books = {
         moon: {
           title: "달의 아이",
@@ -472,8 +472,6 @@
       const picks = {
         fantasy: "potter",
         adventure: "lion",
-        growth: "moon",
-        friendship: "lion",
         mystery: "moon",
       };
 
